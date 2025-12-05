@@ -1,0 +1,878 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Upload de Produtos - GloryFragrance</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #ff6b9a;
+            --secondary: #ffb6c1;
+            --accent: #ff4081;
+            --success: #10b981;
+            --error: #ef4444;
+            --warning: #f59e0b;
+            --dark: #1a1a2e;
+            --gray-dark: #2d2d44;
+            --gray: #4a4a6a;
+            --gray-light: #e5e7eb;
+            --white: #ffffff;
+            --bg-gradient: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Outfit', sans-serif;
+        }
+
+        body {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 2rem 1rem;
+            color: var(--dark);
+        }
+
+        body.dark {
+            background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%);
+        }
+
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+        }
+
+        .header {
+            text-align: center;
+            margin-bottom: 3rem;
+            animation: fadeInDown 0.6s ease;
+        }
+
+        .header h1 {
+            font-size: clamp(2rem, 5vw, 3rem);
+            font-weight: 800;
+            color: var(--white);
+            margin-bottom: 0.5rem;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.2);
+        }
+
+        .header p {
+            font-size: clamp(0.9rem, 2.5vw, 1.1rem);
+            color: rgba(255,255,255,0.9);
+            font-weight: 300;
+        }
+
+        .card {
+            background: var(--white);
+            border-radius: 24px;
+            padding: clamp(1.5rem, 4vw, 3rem);
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+            animation: fadeInUp 0.8s ease;
+        }
+
+        body.dark .card {
+            background: var(--gray-dark);
+            color: var(--white);
+        }
+
+        .form-section {
+            margin-bottom: 2rem;
+        }
+
+        .section-title {
+            font-size: 1.3rem;
+            font-weight: 700;
+            color: var(--accent);
+            margin-bottom: 1.5rem;
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+        }
+
+        body.dark .section-title {
+            color: var(--secondary);
+        }
+
+        .section-title i {
+            font-size: 1.5rem;
+        }
+
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .form-label {
+            display: block;
+            font-size: 0.95rem;
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+            color: var(--gray);
+        }
+
+        body.dark .form-label {
+            color: var(--gray-light);
+        }
+
+        .form-input,
+        .form-textarea,
+        .form-select {
+            width: 100%;
+            padding: 0.9rem 1.2rem;
+            border: 2px solid var(--gray-light);
+            border-radius: 12px;
+            font-size: 16px;
+            transition: all 0.3s;
+            background: var(--white);
+            color: var(--dark);
+        }
+
+        body.dark .form-input,
+        body.dark .form-textarea,
+        body.dark .form-select {
+            background: var(--gray);
+            color: var(--white);
+            border-color: var(--gray);
+        }
+
+        .form-input:focus,
+        .form-textarea:focus,
+        .form-select:focus {
+            outline: none;
+            border-color: var(--accent);
+            box-shadow: 0 0 0 4px rgba(255, 64, 129, 0.1);
+        }
+
+        .form-textarea {
+            resize: vertical;
+            min-height: 120px;
+        }
+
+        .form-row {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .image-upload-area {
+            border: 3px dashed var(--gray-light);
+            border-radius: 16px;
+            padding: 3rem 2rem;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.3s;
+            background: rgba(102, 126, 234, 0.05);
+        }
+
+        body.dark .image-upload-area {
+            border-color: var(--gray);
+            background: rgba(102, 126, 234, 0.1);
+        }
+
+        .image-upload-area:hover {
+            border-color: var(--accent);
+            background: rgba(255, 64, 129, 0.1);
+        }
+
+        .image-upload-area i {
+            font-size: 3rem;
+            color: var(--accent);
+            margin-bottom: 1rem;
+        }
+
+        .image-upload-area p {
+            color: var(--gray);
+            font-weight: 500;
+        }
+
+        body.dark .image-upload-area p {
+            color: var(--gray-light);
+        }
+
+        #image-input {
+            display: none;
+        }
+
+        .image-preview {
+            display: none;
+            margin-top: 1.5rem;
+            border-radius: 16px;
+            overflow: hidden;
+            box-shadow: 0 8px 24px rgba(0,0,0,0.15);
+        }
+
+        .image-preview img {
+            width: 100%;
+            height: 300px;
+            object-fit: cover;
+        }
+
+        .btn {
+            padding: 1rem 2rem;
+            border: none;
+            border-radius: 12px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.75rem;
+            justify-content: center;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, var(--primary), var(--accent));
+            color: var(--white);
+            width: 100%;
+            box-shadow: 0 8px 24px rgba(255, 64, 129, 0.3);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 12px 32px rgba(255, 64, 129, 0.4);
+        }
+
+        .btn-primary:active {
+            transform: translateY(0);
+        }
+
+        .btn-primary:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+            transform: none;
+        }
+
+        .btn i {
+            font-size: 1.2rem;
+        }
+
+        .alert {
+            padding: 1rem 1.5rem;
+            border-radius: 12px;
+            margin-bottom: 1.5rem;
+            display: none;
+            align-items: center;
+            gap: 0.75rem;
+            animation: slideInDown 0.4s ease;
+        }
+
+        .alert.show {
+            display: flex;
+        }
+
+        .alert-success {
+            background: rgba(16, 185, 129, 0.15);
+            border: 2px solid var(--success);
+            color: var(--success);
+        }
+
+        body.dark .alert-success {
+            background: rgba(16, 185, 129, 0.2);
+        }
+
+        .alert-error {
+            background: rgba(239, 68, 68, 0.15);
+            border: 2px solid var(--error);
+            color: var(--error);
+        }
+
+        body.dark .alert-error {
+            background: rgba(239, 68, 68, 0.2);
+        }
+
+        .alert i {
+            font-size: 1.5rem;
+        }
+
+        .products-list {
+            margin-top: 3rem;
+            padding-top: 2rem;
+            border-top: 2px solid var(--gray-light);
+        }
+
+        body.dark .products-list {
+            border-color: var(--gray);
+        }
+
+        .product-item {
+            display: grid;
+            grid-template-columns: 80px 1fr auto;
+            gap: 1rem;
+            padding: 1rem;
+            background: rgba(102, 126, 234, 0.05);
+            border-radius: 12px;
+            margin-bottom: 1rem;
+            align-items: center;
+            transition: all 0.3s;
+        }
+
+        body.dark .product-item {
+            background: var(--gray);
+        }
+
+        .product-item:hover {
+            transform: translateX(4px);
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+        }
+
+        .product-item img {
+            width: 80px;
+            height: 80px;
+            object-fit: cover;
+            border-radius: 8px;
+        }
+
+        .product-info h4 {
+            font-size: 1rem;
+            font-weight: 600;
+            margin-bottom: 0.25rem;
+        }
+
+        .product-info p {
+            font-size: 0.85rem;
+            color: var(--gray);
+            margin-bottom: 0.25rem;
+        }
+
+        body.dark .product-info p {
+            color: var(--gray-light);
+        }
+
+        .product-price {
+            font-weight: 700;
+            color: var(--accent);
+        }
+
+        .btn-delete {
+            background: var(--error);
+            color: var(--white);
+            padding: 0.5rem 1rem;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .btn-delete:hover {
+            background: #dc2626;
+            transform: scale(1.05);
+        }
+
+        .loading-overlay {
+            position: fixed;
+            inset: 0;
+            background: rgba(0,0,0,0.7);
+            display: none;
+            align-items: center;
+            justify-content: center;
+            z-index: 1000;
+        }
+
+        .loading-overlay.show {
+            display: flex;
+        }
+
+        .spinner {
+            width: 60px;
+            height: 60px;
+            border: 4px solid rgba(255,255,255,0.3);
+            border-top-color: var(--white);
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+        }
+
+        .config-section {
+            background: rgba(255, 107, 154, 0.1);
+            border: 2px solid var(--secondary);
+            border-radius: 16px;
+            padding: 1.5rem;
+            margin-bottom: 2rem;
+        }
+
+        body.dark .config-section {
+            background: rgba(255, 107, 154, 0.15);
+            border-color: var(--primary);
+        }
+
+        .config-section h3 {
+            font-size: 1.1rem;
+            margin-bottom: 1rem;
+            color: var(--accent);
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        body.dark .config-section h3 {
+            color: var(--primary);
+        }
+
+        .empty-state {
+            text-align: center;
+            padding: 3rem 1rem;
+            color: var(--gray);
+        }
+
+        body.dark .empty-state {
+            color: var(--gray-light);
+        }
+
+        .empty-state i {
+            font-size: 4rem;
+            margin-bottom: 1rem;
+            opacity: 0.3;
+        }
+
+        @keyframes fadeInDown {
+            from {
+                opacity: 0;
+                transform: translateY(-20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes slideInDown {
+            from {
+                opacity: 0;
+                transform: translateY(-10px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+
+        @media (max-width: 640px) {
+            .form-row {
+                grid-template-columns: 1fr;
+            }
+
+            .product-item {
+                grid-template-columns: 60px 1fr auto;
+            }
+
+            .product-item img {
+                width: 60px;
+                height: 60px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1><i class="fas fa-cloud-upload-alt"></i> Upload de Produtos</h1>
+            <p>Sistema de gerenciamento de produtos GloryFragrance</p>
+        </div>
+
+        <div class="card">
+            <!-- Configuração Supabase -->
+            <div class="config-section">
+                <h3><i class="fas fa-cog"></i> Configuração do Supabase</h3>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label class="form-label">URL do Supabase</label>
+                        <input type="text" id="supabase-url" class="form-input" placeholder="https://seu-projeto.supabase.co">
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">Chave Anon do Supabase</label>
+                        <input type="text" id="supabase-key" class="form-input" placeholder="sua-chave-anon">
+                    </div>
+                </div>
+                <button class="btn btn-primary" id="connect-btn">
+                    <i class="fas fa-plug"></i> Conectar ao Supabase
+                </button>
+            </div>
+
+            <!-- Alertas -->
+            <div class="alert alert-success" id="alert-success">
+                <i class="fas fa-check-circle"></i>
+                <span id="success-message"></span>
+            </div>
+            <div class="alert alert-error" id="alert-error">
+                <i class="fas fa-exclamation-circle"></i>
+                <span id="error-message"></span>
+            </div>
+
+            <!-- Formulário de Produto -->
+            <form id="product-form" style="display:none;">
+                <div class="form-section">
+                    <div class="section-title">
+                        <i class="fas fa-box"></i>
+                        Informações do Produto
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label">Nome do Produto *</label>
+                        <input type="text" id="product-name" class="form-input" placeholder="Ex: Perfume Rose Elegance" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label">Descrição *</label>
+                        <textarea id="product-description" class="form-textarea" placeholder="Descreva o produto em detalhes..." required></textarea>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label class="form-label">Preço (MT) *</label>
+                            <input type="number" id="product-price" class="form-input" step="0.01" min="0" placeholder="0.00" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label class="form-label">Categoria *</label>
+                            <select id="product-category" class="form-select" required>
+                                <option value="">Selecione uma categoria</option>
+                                <option value="perfumes">Perfumes</option>
+                                <option value="skincare">Cuidados com a Pele</option>
+                                <option value="makeup">Maquiagem</option>
+                                <option value="haircare">Cuidados Capilares</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label">Tag (opcional)</label>
+                        <input type="text" id="product-tag" class="form-input" placeholder="Ex: Novo, Promoção, Bestseller">
+                    </div>
+                </div>
+
+                <div class="form-section">
+                    <div class="section-title">
+                        <i class="fas fa-image"></i>
+                        Imagem do Produto
+                    </div>
+
+                    <label for="image-input" class="image-upload-area" id="image-upload-area">
+                        <i class="fas fa-cloud-upload-alt"></i>
+                        <p>Clique para fazer upload da imagem do produto</p>
+                        <p style="font-size: 0.85rem; margin-top: 0.5rem; opacity: 0.7;">Formatos aceitos: JPG, PNG, WebP</p>
+                    </label>
+                    <input type="file" id="image-input" accept="image/*" required>
+
+                    <div class="image-preview" id="image-preview">
+                        <img id="preview-img" src="" alt="Preview">
+                    </div>
+                </div>
+
+                <button type="submit" class="btn btn-primary" id="submit-btn">
+                    <i class="fas fa-upload"></i> Cadastrar Produto
+                </button>
+            </form>
+
+            <!-- Lista de Produtos -->
+            <div class="products-list" id="products-list" style="display:none;">
+                <div class="section-title">
+                    <i class="fas fa-list"></i>
+                    Produtos Cadastrados
+                </div>
+                <div id="products-container"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Loading Overlay -->
+    <div class="loading-overlay" id="loading-overlay">
+        <div class="spinner"></div>
+    </div>
+
+    <!-- Supabase Client -->
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+    <script>
+        let supabaseClient = null;
+        let selectedImageFile = null;
+
+        // Detectar modo escuro
+        if (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) {
+            document.documentElement.classList.add('dark');
+            document.body.classList.add('dark');
+        }
+        window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', event => {
+            if (event.matches) {
+                document.documentElement.classList.add('dark');
+                document.body.classList.add('dark');
+            } else {
+                document.documentElement.classList.remove('dark');
+                document.body.classList.remove('dark');
+            }
+        });
+
+        // Elementos DOM
+        const supabaseUrlInput = document.getElementById('supabase-url');
+        const supabaseKeyInput = document.getElementById('supabase-key');
+        const connectBtn = document.getElementById('connect-btn');
+        const productForm = document.getElementById('product-form');
+        const imageInput = document.getElementById('image-input');
+        const imageUploadArea = document.getElementById('image-upload-area');
+        const imagePreview = document.getElementById('image-preview');
+        const previewImg = document.getElementById('preview-img');
+        const submitBtn = document.getElementById('submit-btn');
+        const loadingOverlay = document.getElementById('loading-overlay');
+        const productsList = document.getElementById('products-list');
+        const productsContainer = document.getElementById('products-container');
+        const alertSuccess = document.getElementById('alert-success');
+        const alertError = document.getElementById('alert-error');
+        const successMessage = document.getElementById('success-message');
+        const errorMessage = document.getElementById('error-message');
+
+        // Conectar ao Supabase
+        connectBtn.addEventListener('click', async () => {
+            const url = supabaseUrlInput.value.trim();
+            const key = supabaseKeyInput.value.trim();
+
+            if (!url || !key) {
+                showError('Por favor, preencha a URL e a chave do Supabase');
+                return;
+            }
+
+            try {
+                showLoading(true);
+                supabaseClient = window.supabase.createClient(url, key);
+
+                // Testar conexão
+                const { data, error } = await supabaseClient.from('products').select('count');
+
+                if (error) {
+                    // Verificar se a tabela não existe
+                    if (error.message.includes('relation') || error.message.includes('does not exist')) {
+                        showError('A tabela "products" não existe. Crie a tabela no Supabase primeiro.');
+                    } else {
+                        throw error;
+                    }
+                    return;
+                }
+
+                showSuccess('Conectado com sucesso ao Supabase!');
+                productForm.style.display = 'block';
+                productsList.style.display = 'block';
+                loadProducts();
+            } catch (error) {
+                console.error('Erro ao conectar:', error);
+                showError('Erro ao conectar: ' + error.message);
+            } finally {
+                showLoading(false);
+            }
+        });
+
+        // Upload de imagem preview
+        imageInput.addEventListener('change', (e) => {
+            const file = e.target.files[0];
+            if (file) {
+                selectedImageFile = file;
+                const reader = new FileReader();
+                reader.onload = (e) => {
+                    previewImg.src = e.target.result;
+                    imagePreview.style.display = 'block';
+                };
+                reader.readAsDataURL(file);
+            }
+        });
+
+        // Submit do formulário
+        productForm.addEventListener('submit', async (e) => {
+            e.preventDefault();
+
+            if (!supabaseClient) {
+                showError('Conecte-se ao Supabase primeiro');
+                return;
+            }
+
+            if (!selectedImageFile) {
+                showError('Por favor, selecione uma imagem');
+                return;
+            }
+
+            try {
+                showLoading(true);
+                submitBtn.disabled = true;
+
+                // 1. Upload da imagem para o Supabase Storage
+                const fileExt = selectedImageFile.name.split('.').pop();
+                const fileName = `${Date.now()}-${Math.random().toString(36).substring(7)}.${fileExt}`;
+                const filePath = `products/${fileName}`;
+
+                const { data: uploadData, error: uploadError } = await supabaseClient.storage
+                    .from('products')
+                    .upload(filePath, selectedImageFile);
+
+                if (uploadError) {
+                    // Se o bucket não existe, informar o usuário
+                    if (uploadError.message.includes('Bucket not found')) {
+                        showError('O bucket "products" não existe. Crie o bucket no Supabase Storage primeiro.');
+                        return;
+                    }
+                    throw uploadError;
+                }
+
+                // 2. Obter URL pública da imagem
+                const { data: publicUrlData } = supabaseClient.storage
+                    .from('products')
+                    .getPublicUrl(filePath);
+
+                const imageUrl = publicUrlData.publicUrl;
+
+                // 3. Inserir produto no banco de dados
+                const productData = {
+                    name: document.getElementById('product-name').value,
+                    description: document.getElementById('product-description').value,
+                    price: parseFloat(document.getElementById('product-price').value),
+                    category: document.getElementById('product-category').value,
+                    tag: document.getElementById('product-tag').value || null,
+                    image: imageUrl
+                };
+
+                const { data, error } = await supabaseClient
+                    .from('products')
+                    .insert([productData])
+                    .select();
+
+                if (error) throw error;
+
+                showSuccess('Produto cadastrado com sucesso!');
+                productForm.reset();
+                imagePreview.style.display = 'none';
+                selectedImageFile = null;
+                loadProducts();
+
+            } catch (error) {
+                console.error('Erro ao cadastrar produto:', error);
+                showError('Erro ao cadastrar produto: ' + error.message);
+            } finally {
+                showLoading(false);
+                submitBtn.disabled = false;
+            }
+        });
+
+        // Carregar produtos
+        async function loadProducts() {
+            try {
+                const { data, error } = await supabaseClient
+                    .from('products')
+                    .select('*')
+                    .order('created_at', { ascending: false });
+
+                if (error) throw error;
+
+                if (data.length === 0) {
+                    productsContainer.innerHTML = `
+                        <div class="empty-state">
+                            <i class="fas fa-box-open"></i>
+                            <p>Nenhum produto cadastrado ainda</p>
+                        </div>
+                    `;
+                    return;
+                }
+
+                productsContainer.innerHTML = data.map(product => `
+                    <div class="product-item">
+                        <img src="${product.image}" alt="${product.name}">
+                        <div class="product-info">
+                            <h4>${product.name}</h4>
+                            <p>${product.category}</p>
+                            <p class="product-price">MT ${product.price.toFixed(2)}</p>
+                        </div>
+                        <button class="btn-delete" onclick="deleteProduct(${product.id})">
+                            <i class="fas fa-trash"></i>
+                        </button>
+                    </div>
+                `).join('');
+
+            } catch (error) {
+                console.error('Erro ao carregar produtos:', error);
+                showError('Erro ao carregar produtos: ' + error.message);
+            }
+        }
+
+        // Deletar produto
+        async function deleteProduct(id) {
+            // Modal de confirmação customizado
+            const modal = document.createElement('div');
+            modal.style.cssText = `
+                position: fixed;
+                inset: 0;
+                background: rgba(0,0,0,0.7);
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                z-index: 2000;
+            `;
+            modal.innerHTML = `
+                <div style="background: white; padding: 2rem; border-radius: 16px; max-width: 400px; width: 90%;">
+                    <h3 style="margin-bottom: 1rem; color: var(--dark);">Confirmar exclusão</h3>
+                    <p style="margin-bottom: 1.5rem; color: var(--gray);">Tem certeza que deseja excluir este produto?</p>
+                    <div style="display: flex; gap: 1rem;">
+                        <button id="cancel-delete" style="flex: 1; padding: 0.75rem; border: 2px solid var(--gray-light); background: white; border-radius: 8px; cursor: pointer; font-weight: 600;">Cancelar</button>
+                        <button id="confirm-delete" style="flex: 1; padding: 0.75rem; border: none; background: var(--error); color: white; border-radius: 8px; cursor: pointer; font-weight: 600;">Excluir</button>
+                    </div>
+                </div>
+            `;
+            document.body.appendChild(modal);
+
+            document.getElementById('cancel-delete').onclick = () => modal.remove();
+            document.getElementById('confirm-delete').onclick = async () => {
+                modal.remove();
+
+                try {
+                    showLoading(true);
+                    const { error } = await supabaseClient
+                        .from('products')
+                        .delete()
+                        .eq('id', id);
+
+                    if (error) throw error;
+
+                    showSuccess('Produto excluído com sucesso!');
+                    loadProducts();
+
+                } catch (error) {
+                    console.error('Erro ao excluir produto:', error);
+                    showError('Erro ao excluir produto: ' + error.message);
+                } finally {
+                    showLoading(false);
+                }
+            };
+        }
+
+        // Utilitários
+        function showLoading(show) {
+            loadingOverlay.classList.toggle('show', show);
+        }
+
+        function showSuccess(message) {
+            successMessage.textContent = message;
+            alertSuccess.classList.add('show');
+            alertError.classList.remove('show');
+            setTimeout(() => alertSuccess.classList.remove('show'), 5000);
+        }
+
+        function showError(message) {
+            errorMessage.textContent = message;
+            alertError.classList.add('show');
+            alertSuccess.classList.remove('show');
+            setTimeout(() => alertError.classList.remove('show'), 5000);
+        }
+    </script>
+</body>
+</html>
+
